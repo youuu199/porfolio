@@ -1578,6 +1578,54 @@ button {
 }
 
 /* ============================================================
+   Scroll to top button
+   ============================================================ */
+.scroll-top {
+  position: fixed;
+  right: 28px;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  z-index: 950;
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(14px);
+  transition: opacity var(--transition), visibility var(--transition),
+    transform var(--transition), border-color var(--transition),
+    color var(--transition), box-shadow var(--transition);
+}
+
+.scroll-top.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.scroll-top:hover,
+.scroll-top:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  outline: none;
+}
+
+body.nav-open .scroll-top {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ============================================================
    Textured surfaces — cards/panels get the dot grid so nothing
    is a plain flat fill (works in both light & dark themes)
    ============================================================ */
@@ -1590,6 +1638,7 @@ button {
 .timeline-content,
 .contact-form-card,
 .social-link,
+.scroll-top,
 .form-group input,
 .form-group textarea {
   background-color: var(--surface);
@@ -1983,6 +2032,13 @@ button {
   .footer-inner {
     flex-direction: column;
     text-align: center;
+  }
+
+  .scroll-top {
+    right: 16px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    width: 42px;
+    height: 42px;
   }
 }
 

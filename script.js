@@ -123,6 +123,23 @@
   window.addEventListener("scroll", handleNavScroll, { passive: true });
   handleNavScroll();
 
+  /* ---------- Scroll to top button ---------- */
+  const scrollTopBtn = document.getElementById("scroll-top");
+
+  if (scrollTopBtn) {
+    const handleScrollTopVisibility = function () {
+      scrollTopBtn.classList.toggle("visible", window.scrollY > 400);
+    };
+
+    window.addEventListener("scroll", handleScrollTopVisibility, { passive: true });
+    handleScrollTopVisibility();
+
+    scrollTopBtn.addEventListener("click", function () {
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+    });
+  }
+
   /* ---------- Scroll reveal (IntersectionObserver) ---------- */
   const revealElements = document.querySelectorAll(".reveal");
 
