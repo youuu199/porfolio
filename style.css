@@ -5,6 +5,7 @@
 
 /* ---------- Design tokens ---------- */
 :root {
+  color-scheme: light;
   --bg: #ffffff;
   --bg-light: #f8fafc;
   --bg-warm: #fdfbf7;
@@ -33,6 +34,7 @@
 
 /* ---------- Dark theme ---------- */
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0b1120;
   --bg-light: #0f172a;
   --bg-warm: #0f172a;
@@ -1492,8 +1494,25 @@ button {
 .form-group textarea:focus {
   outline: none;
   border-color: var(--accent);
-  background: var(--white);
+  background-color: var(--bg);
+  caret-color: var(--accent);
   box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.14);
+}
+
+.form-group input:-webkit-autofill,
+.form-group input:-webkit-autofill:hover,
+.form-group textarea:-webkit-autofill,
+.form-group textarea:-webkit-autofill:hover {
+  -webkit-text-fill-color: var(--text);
+  box-shadow: 0 0 0 1000px var(--surface) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.form-group input:-webkit-autofill:focus,
+.form-group textarea:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text);
+  box-shadow: 0 0 0 1000px var(--bg) inset, 0 0 0 4px rgba(249, 115, 22, 0.14);
+  transition: background-color 9999s ease-in-out 0s;
 }
 
 .form-group textarea {
