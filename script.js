@@ -1,5 +1,5 @@
 /* ============================================================
-   Digital Lab — Portfolio interactions
+   Zar Ni Thway — Portfolio interactions
    ============================================================ */
 (function () {
   "use strict";
@@ -56,7 +56,7 @@
 
     // Grow the blur ring over interactive elements
     const interactiveSelector =
-      "a, button, .btn, input, textarea, .skill-card, .project-card, .testimonial-card";
+      "a, button, .btn, input, textarea, .skill-card, .work-item, .edu-card, .social-link";
     document.querySelectorAll(interactiveSelector).forEach(function (el) {
       el.addEventListener("mouseenter", function () {
         cursorBlur.classList.add("grow");
@@ -228,27 +228,77 @@
   const contactForm = document.getElementById("contact-form");
 
   if (contactForm) {
-    contactForm.addEventListener("submit", function (e) {
+    contactForm.addEventListener("submit", async function (e) {
       e.preventDefault();
 
       const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const statusEl = document.getElementById("form-status");
       const originalText = submitBtn.textContent;
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
       submitBtn.textContent = "Sending…";
       submitBtn.disabled = true;
+      if (statusEl) {
+        statusEl.textContent = "";
+        statusEl.className = "form-status";
+      }
 
-      // Simulate a network request (replace with real endpoint later)
-      setTimeout(function () {
-        submitBtn.textContent = "Message Sent ✓";
-        submitBtn.style.background = "#16a34a";
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/zarnithway.dev@gmail.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            message: message,
+            _subject: "Portfolio inquiry from " + name,
+            _template: "table",
+          }),
+        });
 
-        contactForm.reset();
+        const data = await res.json().catch(function () {
+          return {};
+        });
 
-        setTimeout(function () {
-          submitBtn.textContent = originalText;
-          submitBtn.style.background = "";
-          submitBtn.disabled = false;
-        }, 2600);
-      }, 1200);
+        if (res.ok && (data.success === "true" || data.success === true)) {
+          submitBtn.textContent = "Message Sent ✓";
+          submitBtn.style.background = "#16a34a";
+          if (statusEl) {
+            statusEl.textContent = "Thanks! Your message has been sent.";
+            statusEl.classList.add("success");
+          }
+          contactForm.reset();
+
+          setTimeout(function () {
+            submitBtn.textContent = originalText;
+            submitBtn.style.background = "";
+            submitBtn.disabled = false;
+          }, 3000);
+        } else {
+          throw new Error(data.message || "Submission failed");
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = "Could not send directly. Opening your email app instead…";
+          statusEl.classList.add("error");
+        }
+        const subject = encodeURIComponent("Portfolio inquiry from " + name);
+        const body = encodeURIComponent(
+          "Name: " + name + "\nEmail: " + email + "\n\n" + message
+        );
+        window.location.href =
+          "mailto:zarnithway.dev@gmail.com?subject=" + subject + "&body=" + body;
+
+        submitBtn.textContent = originalText;
+        submitBtn.style.background = "";
+        submitBtn.disabled = false;
+      }
     });
   }
 })();
